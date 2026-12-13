@@ -9,7 +9,24 @@ A read-only Windows tool that answers three questions about your PC's network ac
 3. Double-click **Open Windows Port Monitor.cmd**. The snapshot opens in a browser tab.
 4. Run the launcher again to refresh the snapshot.
 
-Windows PowerShell and the networking tools that ship with Windows are the requirements. There are no third-party dependencies to install. If the computer blocks downloaded scripts, follow its existing policy or ask its administrator.
+Windows PowerShell and the networking tools that ship with Windows are the requirements. There are no third-party dependencies to install.
+
+## Troubleshooting a blocked PowerShell script
+
+If the launcher says `running scripts is disabled on this system` and then asks you to press any key, Windows PowerShell blocked the script before it could open a report.
+
+On a personal PC, review the [PowerShell source](WindowsPortMonitor.ps1) first. Open **Windows PowerShell** in the extracted folder and run these commands in that window:
+
+```powershell
+Get-ExecutionPolicy -List
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+Unblock-File -LiteralPath '.\WindowsPortMonitor.ps1'
+.\WindowsPortMonitor.ps1
+```
+
+`RemoteSigned` applies only to that PowerShell session. `Unblock-File` removes the download marker from that one copy of the script. If `MachinePolicy` or `UserPolicy` is set and blocks scripts, contact your device administrator. Those policies take precedence.
+
+[Microsoft’s execution policy guide](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) · [Microsoft’s Unblock-File reference](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/unblock-file?view=powershell-5.1)
 
 ## What you’ll see
 
