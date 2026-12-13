@@ -6,7 +6,7 @@ A read-only Windows tool that answers three questions about your PC's network ac
 
 1. [Download the Windows ZIP](https://github.com/Monty966/windows-port-monitor/raw/refs/heads/main/Windows-Port-Monitor.zip).
 2. Extract the ZIP on Windows.
-3. Double-click **Open Windows Port Monitor.cmd**. The snapshot opens in a browser tab.
+3. Double-click **Open Windows Port Monitor.cmd**. The launcher shows progress and the saved report path, then opens the report in your default browser. If the browser is behind the launcher, switch to it.
 4. Run the launcher again to refresh the snapshot.
 
 Windows PowerShell and the networking tools that ship with Windows are the requirements. There are no third-party dependencies to install. The launcher requests `RemoteSigned` for its PowerShell session. If Windows still blocks a newly downloaded script, follow the troubleshooting steps below.

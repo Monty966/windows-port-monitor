@@ -292,4 +292,7 @@ $html = $template.Replace('{{WHEN}}', $escapedTime).Replace('{{NOTICE}}', $banne
     Replace('{{UDP}}', [string]$udpCount).Replace('{{FIREWALL}}', (Encode $firewallText)).
     Replace('{{DEFENDER}}', (Encode $defenderSummary)).Replace('{{ROWS}}', $rows)
 [IO.File]::WriteAllText($resolved, $html, [Text.UTF8Encoding]::new($false))
-if (-not $NoOpen) { Invoke-Item -LiteralPath $resolved }
+if (-not $NoOpen) {
+    Write-Host ('Report saved to: {0}' -f $resolved)
+    Invoke-Item -LiteralPath $resolved
+}
