@@ -9,7 +9,7 @@ A read-only Windows tool that answers three questions about your PC's network ac
 3. Double-click **Open Windows Port Monitor.cmd**. The snapshot opens in a browser tab.
 4. Run the launcher again to refresh the snapshot.
 
-Windows PowerShell and the networking tools that ship with Windows are the requirements. There are no third-party dependencies to install.
+Windows PowerShell and the networking tools that ship with Windows are the requirements. There are no third-party dependencies to install. The launcher requests `RemoteSigned` for its PowerShell session. If Windows still blocks a newly downloaded script, follow the troubleshooting steps below.
 
 ## Troubleshooting a blocked PowerShell script
 
